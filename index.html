@@ -113,9 +113,67 @@
       .lamp-zone{height:132px;margin-bottom:10px}.lamp-path{height:128px}.path-line{top:92px}.bulb-wrap{transform:scale(.82);transform-origin:top center}
       .main-text{font-size:19px}.sub-text{margin-top:13px}.btn{margin-top:22px;padding:11px 22px}
     }
+  
+    /* Entrada em tela cheia — única alteração desta versão */
+    .fullscreen-entry{
+      position:fixed;
+      inset:0;
+      z-index:9999;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      background:#000;
+      color:#fffaf0;
+      text-align:center;
+    }
+    .fullscreen-entry.hidden{display:none!important}
+    .fullscreen-entry-inner{width:100%;max-width:420px}
+    .fullscreen-entry-label{
+      margin-bottom:24px;
+      color:#d9bd63;
+      font-size:10px;
+      letter-spacing:.34em;
+      text-transform:uppercase;
+    }
+    .fullscreen-entry-title{
+      margin:0;
+      color:#fffaf0;
+      font-family:Georgia,serif;
+      font-size:28px;
+      font-weight:400;
+      line-height:1.35;
+    }
+    .fullscreen-entry-sub{
+      margin:16px auto 0;
+      max-width:330px;
+      color:rgba(255,250,240,.58);
+      font-size:14px;
+      line-height:1.6;
+    }
+    .fullscreen-entry-btn{
+      margin-top:32px;
+      border:1px solid rgba(212,175,55,.52);
+      border-radius:999px;
+      padding:13px 28px;
+      background:rgba(212,175,55,.07);
+      color:#f3dfa1;
+      cursor:pointer;
+    }
+
   </style>
 </head>
 <body>
+
+  <div id="fullscreenEntry" class="fullscreen-entry">
+    <div class="fullscreen-entry-inner">
+      <div class="fullscreen-entry-label">acesso privado</div>
+      <h1 class="fullscreen-entry-title">Há algo esperando por você.</h1>
+      <div class="fullscreen-entry-sub">Toque abaixo para entrar.</div>
+      <button id="fullscreenEntryBtn" class="fullscreen-entry-btn" type="button">Entrar</button>
+    </div>
+  </div>
+
   <main class="app">
     <div id="dust" class="dust"></div>
     <div class="shell">
@@ -208,6 +266,26 @@
   </main>
 
   <script>
+
+    const fullscreenEntry = document.getElementById('fullscreenEntry');
+    const fullscreenEntryBtn = document.getElementById('fullscreenEntryBtn');
+
+    fullscreenEntryBtn.addEventListener('click', async () => {
+      try {
+        const root = document.documentElement;
+        if (root.requestFullscreen) {
+          await root.requestFullscreen();
+        } else if (root.webkitRequestFullscreen) {
+          root.webkitRequestFullscreen();
+        }
+      } catch (e) {
+        /* Se o navegador bloquear fullscreen, a experiência continua normalmente. */
+      }
+
+      fullscreenEntry.classList.add('hidden');
+    });
+
+
     const screens=[
       {kicker:'primeira luz',text:'Esqueça o barulho da sua semana. Fixe os seus olhos apenas aqui e deixe o resto do mundo desaparecer por um instante.',sub:'Apenas respire. Por alguns segundos, deixe apenas a curiosidade conduzir.'},
       {kicker:'segunda luz',text:'Perceba como o seu ritmo muda sutilmente quando você não sabe o que vem a seguir. A tensão dos ombros começa a relaxar.',sub:'A curiosidade costuma chegar antes das respostas.'},
